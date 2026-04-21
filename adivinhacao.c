@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include<stdlib.h>
 
 int main() {
     printf("****************************************\n");
@@ -8,6 +9,7 @@ int main() {
     int numerosecreto = 42;
     int chute;
     int tentativas = 1;
+    double pontos = 1000;
     
     while (1) {
         
@@ -39,6 +41,10 @@ int main() {
         }
         tentativas ++;
 
+        double pontosperdidos = abs(chute - numerosecreto) / (double) 2;
+        pontos = pontos - pontosperdidos;
+
     }
-    printf("Fim do Jogo!");
+    printf("Fim do Jogo!\n");
+    printf("Voce fez %.2f pontos", pontos);
 }
