@@ -1,7 +1,5 @@
 #include<stdio.h>
 
-#define NUMERO_DE_TENTATIVAS 5
-
 int main() {
     printf("****************************************\n");
     printf("*bem vindo ao nosso jogo de adivinhacao*\n");
@@ -9,30 +7,38 @@ int main() {
 
     int numerosecreto = 42;
     int chute;
-
-    for(int i = 1; i <= NUMERO_DE_TENTATIVAS; i++) {
-
-        printf("tentativa %d de %d\n", i, NUMERO_DE_TENTATIVAS);
+    int tentativas = 1;
+    
+    while (1) {
+        
+        printf("tentativa %d\n", tentativas);
         printf("Qual o seu chute: ");
         scanf("%d", &chute);
         printf("Seu chute foi %d\n", chute);
 
+        if (chute < 0) { 
+            printf("voce nao pode chutar numero negativo");
+            tentativas--;
+
+            continue;
+        }
+
         int acertou = (chute == numerosecreto);
+        int maior = chute > numerosecreto;
         
         if (acertou) {
-            printf("Parabens, voce acertou\n");
-            break;
-        } else{
+            printf("Parabens, voce acertou em %d tentativas\n", tentativas);
             
-            printf("Voce errou, tente novamente\n");
-
-            int maior = chute > numerosecreto;
-            if(maior) {
-                printf("DICA: Seu chute foi maior do que o numero secreto\n");
-            } else {
-                printf("DICA: Seu chute foi menor do que o numero secreto\n");
-            }
+            break;
         }
-        printf("Fim do Jogo!");
+        else if(maior) {
+            printf("DICA: Seu chute foi maior do que o numero secreto\n");
+        }
+        else {
+            printf("DICA: Seu chute foi menor do que o numero secreto\n");
+        }
+        tentativas ++;
+
     }
+    printf("Fim do Jogo!");
 }
